@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maverick Academy Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="watermark-logo"></div>
+
+  <div class="app">
+    <nav class="navbar">
+      <div class="brand">
+        <img src="logo.png" alt="Maverick Kids Academy Logo" class="logo" />
+        <div>
+          <strong>Maverick Kids Academy</strong>
+          <span>Curriculum & Booking Tracker</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <button class="nav-btn active" data-page="roadmapPage">Roadmap</button>
+        <button class="nav-btn" data-page="groupsPage">Groups & Bookings</button>
+        <button class="nav-btn" data-page="tutorsPage">Tutors</button>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Roadmap Page -->
+      <section id="roadmapPage" class="page active">
+        <div class="page-header">
+          <div class="title-with-logo">
+            <img src="logo.png" alt="Maverick Logo" class="small-logo" />
+            <div>
+              <h1 class="page-title">Maverick Material Preparation Roadmap</h1>
+              <p class="hint">Track slides, projects, and resources for 10 curriculums × 12 sessions.</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="saveRoadmapBtn" class="save-btn">Save</button>
+            <button id="resetRoadmapBtn" class="clear-btn">Reset</button>
+          </div>
+        </div>
+
+        <div class="overview-card">
+          <div>
+            <h2>Overall Maverick Progress</h2>
+            <p id="overallText">0% completed</p>
+          </div>
+
+          <div class="progress large">
+            <div id="overallProgress" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="coursesContainer" class="courses-container"></div>
+      </section>
+
+      <!-- Groups Page -->
+      <section id="groupsPage" class="page">
+        <div class="page-header">
+          <div class="title-with-logo">
+            <img src="logo.png" alt="Maverick Logo" class="small-logo" />
+            <div>
+              <h1 class="page-title">Groups & Bookings</h1>
+              <p class="hint">Manage Maverick groups, subscriptions, payment status, students, and tutors.</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="addGroupBtn" class="add-btn">Add Group</button>
+            <button id="exportExcelBtn" class="excel-btn">Export Excel</button>
+            <button id="saveGroupsBtn" class="save-btn">Save Groups</button>
+            <button id="clearGroupsBtn" class="clear-btn">Clear Groups</button>
+          </div>
+        </div>
+
+        <div class="filters-card">
+          <h2>Filters</h2>
+          <div class="filters-grid">
+            <label>
+              Course
+              <select id="filterCourse" class="filter-input">
+                <option value="">All Courses</option>
+              </select>
+            </label>
+
+            <label>
+              Subscription
+              <select id="filterSubscription" class="filter-input">
+                <option value="">All Subscriptions</option>
+                <option value="Free Session">Free Session</option>
+                <option value="3 Months">3 Months</option>
+                <option value="6 Months">6 Months</option>
+                <option value="1 Year">1 Year</option>
+              </select>
+            </label>
+
+            <label>
+              Payment
+              <select id="filterPayment" class="filter-input">
+                <option value="">All Payment Status</option>
+                <option value="Paid">Paid</option>
+                <option value="Not Paid">Not Paid</option>
+              </select>
+            </label>
+
+            <label>
+              Tutor
+              <select id="filterTutor" class="filter-input">
+                <option value="">All Tutors</option>
+              </select>
+            </label>
+
+            <label>
+              Search
+              <input id="filterSearch" class="filter-input" type="text" placeholder="Search group or student..." />
+            </label>
+
+            <button id="resetFiltersBtn" class="clear-btn filter-reset">Reset Filters</button>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-card">
+            <span id="totalGroups">0</span>
+            <small>Total Groups</small>
+          </div>
+          <div class="summary-card">
+            <span id="privateGroups">0</span>
+            <small>Private</small>
+          </div>
+          <div class="summary-card">
+            <span id="paidGroups">0</span>
+            <small>Paid</small>
+          </div>
+          <div class="summary-card">
+            <span id="notPaidGroups">0</span>
+            <small>Not Paid</small>
+          </div>
+          <div class="summary-card">
+            <span id="totalStudents">0</span>
+            <small>Total Students</small>
+          </div>
+        </div>
+
+        <div class="groups-wrapper">
+          <table class="groups-table">
+            <thead>
+              <tr>
+                <th>Group Name</th>
+                <th>Course</th>
+                <th>Day</th>
+                <th>Time</th>
+                <th>Duration</th>
+                <th>Subscription</th>
+                <th>Payment</th>
+                <th>Students Count</th>
+                <th>Students Names</th>
+                <th>Private?</th>
+                <th>Tutor</th>
+                <th>Notes</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="groupsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tutors Page -->
+      <section id="tutorsPage" class="page">
+        <div class="page-header">
+          <div class="title-with-logo">
+            <img src="logo.png" alt="Maverick Logo" class="small-logo" />
+            <div>
+              <h1 class="page-title">Tutors</h1>
+              <p class="hint">Add tutors and choose their specialization or select all specializations.</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="addTutorBtn" class="add-btn">Add Tutor</button>
+            <button id="saveTutorsBtn" class="save-btn">Save Tutors</button>
+            <button id="clearTutorsBtn" class="clear-btn">Clear Tutors</button>
+          </div>
+        </div>
+
+        <div class="tutors-wrapper">
+          <table class="tutors-table">
+            <thead>
+              <tr>
+                <th>Tutor Name</th>
+                <th>Specialization</th>
+                <th>Phone / Contact</th>
+                <th>Notes</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="tutorsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
